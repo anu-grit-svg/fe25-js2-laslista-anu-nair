@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reading List</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">📚</div>
+          <div>
+            <h1>Reading List</h1>
+            <p>Firebase + OOP + FP — simple but solid.</p>
+          </div>
+        </div>
+        <div class="status" id="status" aria-live="polite"></div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h2>Add a book</h2>
+        <form id="addForm" class="form">
+          <label class="field">
+            <span>Title</span>
+            <input
+              id="titleInput"
+              name="title"
+              type="text"
+              placeholder="e.g. The Pragmatic Programmer"
+              required
+            />
+          </label>
+
+          <label class="field">
+            <span>Author</span>
+            <input
+              id="authorInput"
+              name="author"
+              type="text"
+              placeholder="e.g. Andrew Hunt"
+              required
+            />
+          </label>
+
+          <label class="checkbox">
+            <input id="favoriteInput" name="favorite" type="checkbox" />
+            <span>Mark as favorite</span>
+          </label>
+
+          <button class="btn primary" id="addBtn" type="submit">
+            Add book
+          </button>
+        </form>
+      </section>
+
+      <section class="grid">
+        <section class="card">
+          <h2>Filter</h2>
+          <div class="controls">
+            <button class="btn" data-filter="all" id="filterAll">
+              All books
+            </button>
+            <button class="btn" data-filter="favorites" id="filterFav">
+              Only favorites
+            </button>
+          </div>
+
+          <h2 class="mt">Sorting</h2>
+          <div class="controls">
+            <button class="btn" data-sort="title-asc">Title A → Z</button>
+            <button class="btn" data-sort="title-desc">Title Z → A</button>
+
+            <button class="btn" data-sort="author-asc">Author A → Z</button>
+            <button class="btn" data-sort="author-desc">Author Z → A</button>
+
+            <button class="btn" data-sort="created-asc">
+              Added: first → last
+            </button>
+            <button class="btn" data-sort="created-desc">
+              Added: last → first
+            </button>
+          </div>
+
+          <div class="meta">
+            <div><strong>Showing:</strong> <span id="metaCount">0</span></div>
+            <div><strong>Filter:</strong> <span id="metaFilter">All</span></div>
+            <div>
+              <strong>Sort:</strong>
+              <span id="metaSort">Added: last → first</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="listHeader">
+            <h2>Books</h2>
+            <button class="btn subtle" id="reloadBtn" type="button">
+              Reload
+            </button>
+          </div>
+
+          <ul id="bookList" class="list" aria-live="polite"></ul>
+
+          <div id="emptyState" class="empty" hidden>
+            <p><strong>No books found.</strong></p>
+            <p>Add a book using the form above.</p>
+          </div>
+        </section>
+      </section>
+
+      <footer class="footer">
+        <p>
+          Built for the assignment: CRUD + favorite + filter + sort + OOP + FP +
+          Firebase.
+        </p>
+      </footer>
+    </main>
+
+    <script src="./config.public.js"></script>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
